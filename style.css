@@ -1,0 +1,228 @@
+:root {
+    --bg-color: #0f0c29;
+    --card-bg: linear-gradient(135deg, #302b63, #24243e);
+    --accent-color: #f7b731;
+    --text-color: #ffffff;
+    --secondary-text: #a0a0a0;
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --stamp-locked: #3b3b5e;
+    --stamp-unlocked: #f7b731;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    background: linear-gradient(to right, #f7b731, #fc5c7d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+
+.loyalty-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: var(--glass-border);
+    position: relative;
+    overflow: hidden;
+}
+
+.loyalty-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.stamps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.stamp-slot {
+    aspect-ratio: 1/1;
+    background: var(--glass-bg);
+    border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.stamp-slot.active {
+    background: rgba(247, 183, 49, 0.2);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(247, 183, 49, 0.4);
+    transform: scale(1.05); /* Subtle pop */
+}
+
+.stamp-icon {
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.stamp-slot.active .stamp-icon {
+    color: var(--accent-color);
+    filter: drop-shadow(0 0 5px rgba(247, 183, 49, 0.8));
+    animation: stampIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes stampIn {
+    0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.scan-btn-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn {
+    background: linear-gradient(135deg, #fc5c7d, #6a82fb);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(106, 130, 251, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn i {
+    font-size: 1.2rem;
+}
+
+#status-msg {
+    text-align: center;
+    margin-top: 15px;
+    min-height: 20px;
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+}
+
+/* Modal for Scanner */
+.scanner-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    display: none; /* Hidden by default */
+}
+
+.scanner-modal.open {
+    display: flex;
+}
+
+.scanner-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.5);
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#reader {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Merchant Styles */
+.merchant-container {
+    text-align: center;
+}
+
+.merchant-qr-box {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px auto;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.refresh-info {
+    font-size: 0.8rem;
+    color: var(--secondary-text);
+    margin-top: 10px;
+}

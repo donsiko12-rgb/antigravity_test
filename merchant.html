@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendedor - Generar QR</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- QRCode Generator Lib -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container merchant-container">
+        <header>
+            <h1>Panel de Vendedor</h1>
+            <p>Muestra este código al cliente para sellar su tarjeta.</p>
+        </header>
+
+        <div class="merchant-qr-box" id="qrcode"></div>
+
+        <div class="scan-btn-container">
+            <button onclick="generateNewCode()" class="btn">
+                Actualizar Código
+            </button>
+        </div>
+
+        <p class="refresh-info">El código actual es válido para sellar.</p>
+    </div>
+
+    <script>
+        // Simple security: The code expected by the client.
+        // In a real app, this should be a dynamic token validated by a backend.
+        const SECRET_CODE = "SELLO_VALIDO_V1";
+
+        const qrContainer = document.getElementById("qrcode");
+
+        function generateNewCode() {
+            qrContainer.innerHTML = ""; // Clear previous
+            // We can append a timestamp to make it look dynamic, 
+            // though our client simple logic might just check the prefix or base string.
+            // For this simple demo, we just encode the secret phrase.
+
+            new QRCode(qrContainer, {
+                text: SECRET_CODE,
+                width: 256,
+                height: 256,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        // Init
+        generateNewCode();
+    </script>
+</body>
+
+</html>
